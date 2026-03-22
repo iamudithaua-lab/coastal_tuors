@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coastal Tours</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f9ff;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0077b6, #00b4d8);
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .search-box {
+      background: white;
+      padding: 15px;
+      margin: 20px auto;
+      width: 80%;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input, select, button {
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #0077b6;
+      color: white;
+      cursor: pointer;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .price {
+      color: green;
+      font-weight: bold;
+    }
+
+    /* Unique Feature: Mood Filter */
+    .mood-selector {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .mood-selector button {
+      margin: 5px;
+      background: #90e0ef;
+      border: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #0077b6;
+      color: white;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌊 Coastal Tours</h1>
+  <p>Find your perfect coastal getaway</p>
+</header>
+
+<div class="search-box">
+  <input type="text" id="location" placeholder="Where are you going?">
+  <input type="date">
+  <select>
+    <option>Guests</option>
+    <option>1</option>
+    <option>2</option>
+    <option>3+</option>
+  </select>
+  <button onclick="searchTours()">Search</button>
+</div>
+
+<div class="mood-selector">
+  <p>Select your travel mood:</p>
+  <button onclick="filterMood('relax')">Relax 🌴</button>
+  <button onclick="filterMood('adventure')">Adventure 🏄</button>
+  <button onclick="filterMood('luxury')">Luxury 🏖️</button>
+</div>
+
+<div class="cards" id="results"></div>
+
+<footer>
+  <p>© 2026 Coastal Tours | Unique travel booking experience</p>
+</footer>
+
+<script>
+  const tours = [
+    {
+      name: "Mirissa Beach Escape",
+      location: "Sri Lanka",
+      price: "$120",
+      mood: "relax",
+      image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+    },
+    {
+      name: "Bali Surf Adventure",
+      location: "Indonesia",
+      price: "$200",
+      mood: "adventure",
+      image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+    },
+    {
+      name: "Maldives Luxury Stay",
+      location: "Maldives",
+      price: "$500",
+      mood: "luxury",
+      image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+    }
+  ];
+
+  function displayTours(data) {
+    const container = document.getElementById("results");
+    container.innerHTML = "";
+
+    data.forEach(tour => {
+      container.innerHTML += `
+        <div class="card">
+          <img src="${tour.image}" alt="${tour.name}">
+          <div class="card-content">
+            <h3>${tour.name}</h3>
+            <p>${tour.location}</p>
+            <p class="price">${tour.price}</p>
+            <button onclick="bookTour('${tour.name}')">Book Now</button>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  function searchTours() {
+    const location = document.getElementById("location").value.toLowerCase();
+    const filtered = tours.filter(t => t.location.toLowerCase().includes(location));
+    displayTours(filtered);
+  }
+
+  function filterMood(mood) {
+    const filtered = tours.filter(t => t.mood === mood);
+    displayTours(filtered);
+  }
+
+  function bookTour(name) {
+    alert("Booking confirmed for " + name);
+  }
+
+  // Initial load
+  displayTours(tours);
+</script>
+
+</body>
+</html>
